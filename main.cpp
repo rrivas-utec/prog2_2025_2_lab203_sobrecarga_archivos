@@ -1,6 +1,7 @@
 #include <iostream>
+#include "tests.h"
 
 int main() {
-  std::cout << "Hello, World!" << std::endl;
+  test_sobrecarga();
   return 0;
 }
