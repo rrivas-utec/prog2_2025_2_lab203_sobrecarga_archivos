@@ -5,7 +5,6 @@
 #ifndef TESTS_H
 #define TESTS_H
 
-void test_sobrecarga();
 void test_save_objetos_archivo();
 void test_load_objetos_archivo();
 
