@@ -1,3 +1,4 @@
+#include <algorithm>
 #include <fstream>
 #include <iostream>
 #include <random>
@@ -18,6 +19,7 @@ void generar_archivo_con_letras_aleatorias() {
   std::fstream file_generic("letras.txt", std::ios::out);
   if (!file_generic.is_open()) {
     std::cout << "No se pudo generar el archivo\n";
+    return;
   }
   std::random_device rd;
   constexpr int n = 50;
@@ -40,6 +42,7 @@ void leer_archivo_contar_vocales() {
   std::fstream file_generic("letras.txt", std::ios::in);
   if (!file_generic.is_open()) {
     std::cout << "No se pudo abrir el archivo letras.txt\n";
+    return;
   }
 
   char c;
@@ -66,8 +69,39 @@ void leer_archivo_contar_vocales() {
   print(file_generic, vocales); // Grabarlo en el archivo "conteo_de_vocales.txt"
 }
 
+void clean_file(const std::string& file_name) {
+  std::fstream file(file_name, std::ios::in);
+  std::string text;
+  char vowels[5] = {'a', 'e', 'i', 'o', 'u'};
+  char c;
+  while (file.get(c)) {
+    if (!std::ispunct(c)) {
+      text += c;
+    }
+    // else if (std::string("áéíóú").find(c) != std::string::npos) {
+    //   switch (c) {
+    //     case 160: text += 'a'; break;
+    //     case 130: text += 'e'; break;
+    //     case 161: text += 'i'; break;
+    //     case 162: text += 'o'; break;
+    //     case 163: text += 'u'; break;
+    //     default: ;
+    //   }
+    // }
+    else {
+      text += ' ';
+    }
+  }
+  file.close();
+  file.open("palabras_modificado", std::ios::out);
+  for (const char& car: text) {
+    file << car;
+  }
+}
+
+
 void leer_archivo_palabras() {
-  std::fstream file_generic("palabras.txt", std::ios::in);
+  std::fstream file_generic("palabras_modificado", std::ios::in);
   if (!file_generic.is_open()) {
     std::cout << "No se pudo abrir el archivo palabras.txt\n";
   }
@@ -76,13 +110,19 @@ void leer_archivo_palabras() {
   while (file_generic >> p) {
     palabras.push_back(p);
   }
-  std::cout << "cantidad de palabras:" << palabras.size() << "\n";
+  std::cout << "cantidad de palabras:" << palabras.size() << "\n\n";
+
+  std::sort(palabras.begin(), palabras.end());
+  for (const auto w : palabras) {
+    std::cout << w << "|";
+  }
 }
 
 int main() {
   // test_generar_archivo();
   // generar_archivo_con_letras_aleatorias();
-  leer_archivo_contar_vocales();
-  // leer_archivo_palabras();
+  // leer_archivo_contar_vocales();
+  // clean_file("palabras.txt");
+  leer_archivo_palabras();
   return 0;
 }
