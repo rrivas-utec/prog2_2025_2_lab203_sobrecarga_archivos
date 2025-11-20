@@ -35,7 +35,7 @@ void save_people(const std::string& file_name, const std::vector<Persona> &perso
         std::cout << "No se puede grabar" << std::endl;
         return;
     }
-    for (const auto p: personas) {
+    for (const auto& p: personas) {
         file << p << std::endl;
     }
 }
